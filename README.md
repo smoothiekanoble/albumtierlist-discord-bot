@@ -58,4 +58,6 @@ Render notes:
 - The included disk mounts at `/opt/render/project/src/data`, so SQLite persists at `/opt/render/project/src/data/tierlists.sqlite`.
 - Render Background Workers and persistent disks are not on the free plan. For a no-cost trial path, Railway is more likely to work short-term, but make sure any host has persistent storage before trusting SQLite.
 
-See [TODO.md](TODO.md) for hosting notes.
+For an actually-free persistent host, use Oracle Cloud Always Free. See [docs/ORACLE_DEPLOY.md](docs/ORACLE_DEPLOY.md).
+
+See [TODO.md](TODO.md) for more hosting notes.

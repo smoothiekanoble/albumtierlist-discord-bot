@@ -1,0 +1,17 @@
+[Unit]
+Description=Spotify Album Tier List Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tierlistdiscord
+EnvironmentFile=/etc/tierlistdiscord.env
+ExecStart=/usr/bin/node dist/bot.js
+Restart=always
+RestartSec=10
+User=tierbot
+Group=tierbot
+
+[Install]
+WantedBy=multi-user.target
