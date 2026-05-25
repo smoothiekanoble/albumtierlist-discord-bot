@@ -1,0 +1,26 @@
+services:
+  - type: worker
+    name: spotify-tier-list-bot
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:deploy
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
+      - key: TIERLIST_DB_PATH
+        value: /opt/render/project/src/data/tierlists.sqlite
+    disk:
+      name: tierlist-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
