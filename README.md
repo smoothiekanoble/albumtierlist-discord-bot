@@ -48,7 +48,11 @@ SQLite is stored at `data/tierlists.sqlite` on the machine running the bot. If y
 
 Set `TIERLIST_DB_PATH` to override the database path on a host with persistent storage.
 
-## Deploying
+## Deploying Free With Cloudflare
+
+The recommended free deployment target is Cloudflare Workers + D1. Discord sends slash command interactions to a Worker endpoint, and D1 stores the tier list. See [docs/CLOUDFLARE_DEPLOY.md](docs/CLOUDFLARE_DEPLOY.md).
+
+## Deploying The Original Server Bot
 
 This repo includes `render.yaml` for Render as a Background Worker. It builds with `npm ci && npm run build`, registers slash commands from compiled code, and starts the bot with `npm run start:deploy`.
 
@@ -58,6 +62,6 @@ Render notes:
 - The included disk mounts at `/opt/render/project/src/data`, so SQLite persists at `/opt/render/project/src/data/tierlists.sqlite`.
 - Render Background Workers and persistent disks are not on the free plan. For a no-cost trial path, Railway is more likely to work short-term, but make sure any host has persistent storage before trusting SQLite.
 
-For an actually-free persistent host, use Oracle Cloud Always Free. See [docs/ORACLE_DEPLOY.md](docs/ORACLE_DEPLOY.md).
+Oracle Cloud Always Free can also work if you can get capacity. See [docs/ORACLE_DEPLOY.md](docs/ORACLE_DEPLOY.md).
 
 See [TODO.md](TODO.md) for more hosting notes.

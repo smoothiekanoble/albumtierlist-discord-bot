@@ -13,20 +13,26 @@
     "register-commands": "tsx src/registerCommands.ts",
     "register-commands:built": "node dist/registerCommands.js",
     "start:deploy": "node dist/registerCommands.js && node dist/bot.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:d1:migrate": "wrangler d1 migrations apply spotify-tier-list-bot --remote",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "better-sqlite3": "^11.8.1",
+    "discord-interactions": "^4.4.0",
     "discord.js": "^14.17.3",
     "dotenv": "^16.4.7",
     "sharp": "^0.33.5"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260526.1",
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.10.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.7",
+    "wrangler": "^4.95.0"
   }
 }

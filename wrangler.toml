@@ -1,0 +1,12 @@
+name = "spotify-tier-list-bot"
+main = "worker/index.ts"
+compatibility_date = "2026-05-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "spotify-tier-list-bot"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+# Optional. Keep set while testing so command updates are instant in one server.
+DISCORD_GUILD_ID = ""
